@@ -383,9 +383,9 @@
 
         <!-- Metadata Grid -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="rounded-2xl px-4 py-3 border" style="border-color: var(--rule); background-color: var(--surface);">
-            <div class="font-mono text-[9px] uppercase tracking-[0.16em] mb-1" style="color: var(--muted);">ABBREVIATION</div>
-            <div id="detailAbbr" class="text-sm font-semibold break-words" style="color: var(--text);">-</div>
+          <div class="rounded-2xl px-4 py-3 border" style="border-color: var(--rule); background-color: var(--peach-bg);">
+            <div class="font-mono text-[9px] uppercase tracking-[0.16em] mb-1" style="color: var(--peach);">ABBREVIATION</div>
+            <div id="detailAbbr" class="text-sm font-bold break-words" style="color: var(--peach);">-</div>
           </div>
           <div class="rounded-2xl px-4 py-3 border" style="border-color: var(--rule); background-color: var(--surface);">
             <div class="font-mono text-[9px] uppercase tracking-[0.16em] mb-1" style="color: var(--muted);">CLINIC / UNIT</div>
@@ -785,7 +785,7 @@
                 ${item.description_th ? `<p class="text-sm mt-0.5 truncate" style="color: var(--text-soft);">${escapeHtml(item.description_th)}</p>` : ''}
                 <div class="flex items-center gap-1.5 flex-wrap mt-2 font-mono text-[10px] uppercase tracking-[0.06em]" style="color: var(--muted);">
                   <span class="px-2 py-0.5 rounded-full max-w-[180px] truncate" style="background-color: ${meta.bg}; color: ${meta.color};">${escapeHtml(meta.label)}</span>
-                  ${item.abbreviation ? `<span class="truncate max-w-[160px]">· ${escapeHtml(item.abbreviation)}</span>` : ''}
+                  ${item.abbreviation ? `<span class="px-2 py-0.5 rounded-full font-bold truncate max-w-[180px]" style="background-color: var(--peach-bg); color: var(--peach);">${escapeHtml(item.abbreviation)}</span>` : ''}
                   ${item.clinic ? `<span class="truncate max-w-[140px]">· ${escapeHtml(item.clinic)}</span>` : ''}
                 </div>
               </div>
