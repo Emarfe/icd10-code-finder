@@ -170,7 +170,7 @@
 <body class="min-h-screen antialiased safe-bottom">
 
   <!-- Editorial Masthead -->
-  <header class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 safe-top">
+  <header class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 safe-top">
     <div class="flex items-center justify-between gap-4 py-3 border-b font-mono text-[10px] uppercase tracking-[0.14em]" style="border-color: var(--rule); color: var(--muted);">
       <span class="inline-flex items-center gap-2">
         <span class="w-5 h-5 rounded-full inline-flex items-center justify-center shrink-0" style="background-color: var(--mint-bg); color: var(--mint);">
@@ -218,7 +218,7 @@
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 pt-1">
+  <main class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 pt-1">
 
     <!-- Soft Rounded Search Bar -->
     <section class="mb-5">
@@ -302,14 +302,14 @@
     </nav>
 
     <!-- Column Labels (Desktop) -->
-    <div class="hidden sm:grid sm:grid-cols-12 gap-4 px-4 py-2.5 border-b font-mono text-[9px] uppercase tracking-[0.18em] mb-2" style="border-color: var(--rule); color: var(--muted);">
+    <div class="hidden sm:grid xl:hidden sm:grid-cols-12 gap-4 px-4 py-2.5 border-b font-mono text-[9px] uppercase tracking-[0.18em] mb-2" style="border-color: var(--rule); color: var(--muted);">
       <div class="col-span-3">CODE / INDEX</div>
       <div class="col-span-7">TITLE &amp; CLASSIFICATION</div>
       <div class="col-span-2 text-right">NO. / PIN</div>
     </div>
 
     <!-- Monolith Index List -->
-    <section id="indexList" class="space-y-1.5"></section>
+    <section id="indexList" class="grid grid-cols-1 xl:grid-cols-2 gap-2.5 xl:gap-3"></section>
 
     <!-- Pagination / Load More -->
     <div id="loadMoreWrap" class="hidden mt-6 text-center space-y-2">
@@ -346,6 +346,64 @@
       <span id="syncStatus" class="inline-flex items-center gap-1.5"><span id="syncDot" class="w-1.5 h-1.5 rounded-full" style="background-color: var(--peach);"></span><span id="syncText">DEMO MODE — ADD PUBLISHABLE KEY</span></span>
     </footer>
   </main>
+
+  <!-- Detail Pop-up Modal -->
+  <div id="detailModal" class="fixed inset-0 z-[52] hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-[2px]">
+    <div id="detailCard" class="w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl border shadow-2xl overflow-hidden max-h-[90vh] flex flex-col animate-editorial" style="background-color: var(--surface-elev); border-color: var(--rule-strong);">
+      <!-- Header Badges -->
+      <div class="flex items-center justify-between gap-3 px-6 py-4 border-b" style="border-color: var(--rule);">
+        <div id="detailBadges" class="flex items-center gap-2 flex-wrap"></div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="detailFavBtn" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-lg transition hover:scale-110" title="Pin to Saved">☆</button>
+          <button id="closeDetailModalBtn" type="button" class="w-9 h-9 rounded-full font-mono text-xs flex items-center justify-center hover:opacity-75" style="background-color: var(--surface); color: var(--muted);">✕</button>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div class="p-6 space-y-5 overflow-y-auto">
+        <div>
+          <div class="flex items-center gap-3 flex-wrap">
+            <button id="detailCodeBtn" type="button" class="font-mono text-4xl sm:text-5xl font-extrabold tracking-tight leading-none text-left transition hover:opacity-80" title="Click to copy code"></button>
+            <button id="detailCopyQuickBtn" type="button" class="px-3 py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider transition hover:opacity-85" style="background-color: var(--mint-bg); color: var(--mint);">COPY</button>
+          </div>
+          <h2 id="detailEn" class="font-serif text-2xl sm:text-3xl font-normal leading-snug mt-3 break-words" style="color: var(--text);"></h2>
+          <p id="detailTh" class="text-base mt-1.5 break-words" style="color: var(--text-soft);"></p>
+        </div>
+
+        <!-- Warning banner for S/T -->
+        <div id="detailWarnBox" class="hidden rounded-2xl px-4 py-3 border text-xs sm:text-sm font-medium" style="border-color: var(--coral); background-color: var(--coral-bg); color: var(--coral);">
+          ⚠ รหัสกลุ่ม S / T ต้องลงรหัสสาเหตุภายนอก (External Cause: V / W / X / Y) คู่กันเสมอ
+        </div>
+
+        <!-- Metadata Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-2xl px-4 py-3 border" style="border-color: var(--rule); background-color: var(--surface);">
+            <div class="font-mono text-[9px] uppercase tracking-[0.16em] mb-1" style="color: var(--muted);">ABBREVIATION</div>
+            <div id="detailAbbr" class="text-sm font-semibold break-words" style="color: var(--text);">-</div>
+          </div>
+          <div class="rounded-2xl px-4 py-3 border" style="border-color: var(--rule); background-color: var(--surface);">
+            <div class="font-mono text-[9px] uppercase tracking-[0.16em] mb-1" style="color: var(--muted);">CLINIC / UNIT</div>
+            <div id="detailClinic" class="text-sm font-semibold break-words" style="color: var(--text);">-</div>
+          </div>
+        </div>
+
+        <!-- Note -->
+        <div class="rounded-2xl px-4 py-3.5 border" style="border-color: var(--rule); background-color: var(--surface);">
+          <div class="font-mono text-[9px] uppercase tracking-[0.16em] mb-1.5" style="color: var(--muted);">EDITOR'S NOTE / REMARK</div>
+          <p id="detailNote" class="text-sm leading-relaxed break-words" style="color: var(--text-soft);"></p>
+        </div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="flex items-center justify-between gap-2 px-6 py-4 border-t" style="border-color: var(--rule); background-color: var(--surface);">
+        <button id="detailDeleteBtn" type="button" class="px-4 py-2 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider transition hover:opacity-85" style="background-color: var(--coral-bg); color: var(--coral);">DELETE</button>
+        <div class="flex items-center gap-2">
+          <button id="detailEditBtn" type="button" class="px-4 py-2 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider border transition hover:opacity-85" style="border-color: var(--rule-strong); background-color: var(--surface-elev); color: var(--text);">EDIT</button>
+          <button id="detailCopyMainBtn" type="button" class="px-5 py-2 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider transition hover:opacity-90" style="background-color: var(--mint); color: #0F1117;">COPY CODE</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Add / Edit Modal -->
   <div id="formModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/55">
@@ -503,6 +561,16 @@
     const seedBtn = document.getElementById('seedBtn');
     const syncDot = document.getElementById('syncDot');
     const syncText = document.getElementById('syncText');
+    const detailModal = document.getElementById('detailModal');
+    const detailBadges = document.getElementById('detailBadges');
+    const detailFavBtn = document.getElementById('detailFavBtn');
+    const detailCodeBtn = document.getElementById('detailCodeBtn');
+    const detailEn = document.getElementById('detailEn');
+    const detailTh = document.getElementById('detailTh');
+    const detailWarnBox = document.getElementById('detailWarnBox');
+    const detailAbbr = document.getElementById('detailAbbr');
+    const detailClinic = document.getElementById('detailClinic');
+    const detailNote = document.getElementById('detailNote');
     const formModal = document.getElementById('formModal');
     const formModalTitle = document.getElementById('formModalTitle');
     const codeForm = document.getElementById('codeForm');
@@ -680,19 +748,17 @@
 
       indexList.innerHTML = list.map((item, idx) => {
         const meta = getCategoryMeta(item);
-        const isOpen = state.expandedId === item.id;
         const warn = needsExternalCause(item);
         const seq = String(idx + 1).padStart(2, '0');
-        const showDivider = idx < list.length - 1 && !isOpen && state.expandedId !== list[idx + 1].id;
 
         return `
-          <article class="mono-row ${isOpen ? 'is-open' : ''} animate-editorial">
-            <div class="row-toggle cursor-pointer px-3.5 sm:px-4 py-3.5 sm:py-5 grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-4 items-start sm:items-center" data-id="${item.id}">
+          <article class="mono-row animate-editorial border" style="border-color: var(--rule); background-color: var(--surface);">
+            <div class="row-open cursor-pointer px-4 py-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-4 items-start sm:items-center h-full" data-id="${item.id}">
               <!-- Oversized Monolith Code -->
-              <div class="sm:col-span-3 flex items-center justify-between sm:block">
+              <div class="sm:col-span-4 xl:col-span-4 flex items-center justify-between sm:block">
                 <button
                   type="button"
-                  class="copy-btn code-monolith px-2.5 py-1.5 -ml-2.5 text-2xl sm:text-[1.85rem] lg:text-[2.1rem] font-extrabold text-left"
+                  class="copy-btn code-monolith px-2.5 py-1.5 -ml-2.5 text-2xl sm:text-[1.75rem] lg:text-[1.9rem] font-extrabold text-left"
                   data-code="${escapeHtml(item.code)}"
                   style="color: ${meta.color}; --code-hover-bg: ${meta.bg};"
                   title="Tap to copy code"
@@ -706,45 +772,28 @@
               </div>
 
               <!-- Editorial Title & Metadata -->
-              <div class="sm:col-span-7 min-w-0">
+              <div class="sm:col-span-6 xl:col-span-6 min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <h2 class="font-serif text-lg sm:text-xl lg:text-2xl font-normal leading-snug tracking-tight break-words" style="color: var(--text);">${escapeHtml(item.description_en)}</h2>
+                  <h2 class="font-serif text-lg sm:text-[1.2rem] font-normal leading-snug tracking-tight break-words" style="color: var(--text);">${escapeHtml(item.description_en)}</h2>
                   ${warn ? '<span class="font-mono text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shrink-0" style="background-color: var(--coral-bg); color: var(--coral);">+ W/X/Y</span>' : ''}
                 </div>
-                ${item.description_th ? `<p class="text-sm mt-1 break-words" style="color: var(--text-soft);">${escapeHtml(item.description_th)}</p>` : ''}
-                <div class="flex items-center gap-2 flex-wrap mt-2 font-mono text-[10px] uppercase tracking-[0.08em]" style="color: var(--muted);">
-                  <span class="px-2 py-0.5 rounded-full max-w-[220px] truncate" style="background-color: ${meta.bg}; color: ${meta.color};">${escapeHtml(meta.label)}</span>
-                  ${item.abbreviation ? `<span>· ${escapeHtml(item.abbreviation)}</span>` : ''}
-                  ${item.clinic ? `<span>· ${escapeHtml(item.clinic)}</span>` : ''}
+                ${item.description_th ? `<p class="text-sm mt-0.5 truncate" style="color: var(--text-soft);">${escapeHtml(item.description_th)}</p>` : ''}
+                <div class="flex items-center gap-1.5 flex-wrap mt-2 font-mono text-[10px] uppercase tracking-[0.06em]" style="color: var(--muted);">
+                  <span class="px-2 py-0.5 rounded-full max-w-[180px] truncate" style="background-color: ${meta.bg}; color: ${meta.color};">${escapeHtml(meta.label)}</span>
+                  ${item.abbreviation ? `<span class="truncate max-w-[160px]">· ${escapeHtml(item.abbreviation)}</span>` : ''}
+                  ${item.clinic ? `<span class="truncate max-w-[140px]">· ${escapeHtml(item.clinic)}</span>` : ''}
                 </div>
               </div>
 
-              <!-- Right Index Number & Pin (iPad / Desktop) -->
-              <div class="hidden sm:flex sm:col-span-2 items-center justify-end gap-2.5">
-                <span class="font-serif italic text-base lg:text-lg" style="color: var(--muted);">${seq}</span>
+              <!-- Right Pin (iPad / Desktop) -->
+              <div class="hidden sm:flex sm:col-span-2 items-center justify-end gap-2">
+                <span class="font-serif italic text-sm" style="color: var(--muted);">${seq}</span>
                 <button type="button" class="fav-btn w-9 h-9 rounded-full flex items-center justify-center text-lg leading-none transition hover:scale-110" data-id="${item.id}" style="color: ${item.is_favorite ? 'var(--fav)' : 'var(--muted)'}; background-color: ${item.is_favorite ? 'var(--fav-bg)' : 'transparent'};" title="Pin to Saved">
                   ${item.is_favorite ? '★' : '☆'}
                 </button>
               </div>
             </div>
-
-            ${isOpen ? `
-              <div class="px-3.5 sm:px-4 pb-4 sm:pb-5 pt-1 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-center">
-                <div class="hidden sm:block sm:col-span-3 font-mono text-[9px] uppercase tracking-[0.18em] pl-1" style="color: var(--muted);">
-                  EDITOR'S NOTE
-                </div>
-                <div class="sm:col-span-7 text-xs sm:text-sm leading-relaxed rounded-2xl px-4 py-3 border break-words" style="border-color: var(--rule); background-color: var(--surface-elev); color: var(--text-soft);">
-                  ${escapeHtml(item.note || 'ไม่มีหมายเหตุเพิ่มเติมสำหรับรหัสนี้')}
-                </div>
-                <div class="sm:col-span-2 flex sm:flex-col items-stretch sm:items-end gap-2 font-mono text-[10px] uppercase tracking-[0.1em]">
-                  <button type="button" class="copy-btn flex-1 sm:flex-none px-3 py-2 sm:py-1 rounded-full font-bold hover:opacity-85 transition" data-code="${escapeHtml(item.code)}" style="background-color: var(--mint-bg); color: var(--mint);">COPY</button>
-                  <button type="button" class="edit-btn flex-1 sm:flex-none px-3 py-2 sm:py-1 rounded-full font-bold border hover:opacity-80 transition" data-id="${item.id}" style="border-color: var(--rule-strong); background-color: var(--surface-elev); color: var(--text);">EDIT</button>
-                  <button type="button" class="delete-btn flex-1 sm:flex-none px-3 py-2 sm:py-1 rounded-full font-bold hover:opacity-85 transition" data-id="${item.id}" style="background-color: var(--coral-bg); color: var(--coral);">DELETE</button>
-                </div>
-              </div>
-            ` : ''}
           </article>
-          ${showDivider ? '<div class="row-divider"></div>' : ''}
         `;
       }).join('');
 
@@ -856,6 +905,42 @@
     function scheduleSearch() {
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => fetchPage(true), db ? 250 : 0);
+    }
+
+    let activeDetailId = null;
+
+    function openDetailModal(item) {
+      if (!item) return;
+      activeDetailId = item.id;
+      const meta = getCategoryMeta(item);
+      const warn = needsExternalCause(item);
+
+      detailBadges.innerHTML = `
+        <span class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold uppercase" style="background-color: ${meta.bg}; color: ${meta.color};">${escapeHtml(item.type || 'ICD-10')}</span>
+        ${item.category ? `<span class="px-2.5 py-1 rounded-full font-mono text-[10px] font-semibold uppercase" style="background-color: var(--surface); color: var(--text-soft);">${escapeHtml(item.category)}</span>` : ''}
+      `;
+      detailFavBtn.textContent = item.is_favorite ? '★' : '☆';
+      detailFavBtn.style.color = item.is_favorite ? 'var(--fav)' : 'var(--muted)';
+      detailFavBtn.style.backgroundColor = item.is_favorite ? 'var(--fav-bg)' : 'var(--surface)';
+
+      detailCodeBtn.textContent = item.code;
+      detailCodeBtn.style.color = meta.color;
+      detailEn.textContent = item.description_en || '-';
+      detailTh.textContent = item.description_th || '';
+      detailTh.classList.toggle('hidden', !item.description_th);
+      detailWarnBox.classList.toggle('hidden', !warn);
+      detailAbbr.textContent = item.abbreviation || '-';
+      detailClinic.textContent = item.clinic || '-';
+      detailNote.textContent = item.note || 'ไม่มีหมายเหตุเพิ่มเติมสำหรับรหัสนี้';
+
+      detailModal.classList.remove('hidden');
+      detailModal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      activeDetailId = null;
+      detailModal.classList.add('hidden');
+      detailModal.classList.remove('flex');
     }
 
     function openFormModal(item = null) {
@@ -981,12 +1066,46 @@
         return;
       }
 
-      const toggle = e.target.closest('.row-toggle');
-      if (toggle) {
-        const id = Number(toggle.getAttribute('data-id'));
-        state.expandedId = state.expandedId === id ? null : id;
-        render();
+      const opener = e.target.closest('.row-open');
+      if (opener) {
+        const item = records.find(r => r.id === Number(opener.getAttribute('data-id')));
+        if (item) openDetailModal(item);
       }
+    });
+
+    document.getElementById('closeDetailModalBtn').addEventListener('click', closeDetailModal);
+    detailModal.addEventListener('click', (e) => { if (e.target === detailModal) closeDetailModal(); });
+    detailCodeBtn.addEventListener('click', () => copyCode(detailCodeBtn.textContent));
+    document.getElementById('detailCopyQuickBtn').addEventListener('click', () => copyCode(detailCodeBtn.textContent));
+    document.getElementById('detailCopyMainBtn').addEventListener('click', () => copyCode(detailCodeBtn.textContent));
+    detailFavBtn.addEventListener('click', async () => {
+      const item = records.find(r => r.id === activeDetailId);
+      if (!item) return;
+      const nextVal = !item.is_favorite;
+      item.is_favorite = nextVal;
+      openDetailModal(item);
+      render();
+      if (db) {
+        const { error } = await db.from(TABLE_NAME).update({ is_favorite: nextVal }).eq('id', item.id);
+        if (error) {
+          item.is_favorite = !nextVal;
+          openDetailModal(item);
+          render();
+          showToast('UPDATE FAILED');
+          return;
+        }
+      }
+      showToast(nextVal ? 'SAVED ★' : 'REMOVED');
+    });
+    document.getElementById('detailEditBtn').addEventListener('click', () => {
+      const item = records.find(r => r.id === activeDetailId);
+      closeDetailModal();
+      if (item) openFormModal(item);
+    });
+    document.getElementById('detailDeleteBtn').addEventListener('click', () => {
+      const item = records.find(r => r.id === activeDetailId);
+      closeDetailModal();
+      if (item) openDeleteModal(item);
     });
 
     document.getElementById('openAddModalBtn').addEventListener('click', () => openFormModal(null));
@@ -1071,9 +1190,10 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        closeDetailModal();
         closeFormModal();
         closeDeleteModal();
-      } else if (e.key === '/' && document.activeElement !== searchInput && formModal.classList.contains('hidden')) {
+      } else if (e.key === '/' && document.activeElement !== searchInput && formModal.classList.contains('hidden') && detailModal.classList.contains('hidden')) {
         e.preventDefault();
         searchInput.focus();
       }
