@@ -432,7 +432,7 @@
     // SUPABASE CONFIG — ใส่เฉพาะ Publishable key (ห้ามใส่ Secret key!)
     // =========================================================================
     const SUPABASE_URL = 'https://jcmsodnggbnyuqzhzwvo.supabase.co';
-    const SUPABASE_PUBLISHABLE_KEY = 'YOUR_SUPABASE_PUBLISHABLE_KEY';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_2fNmnpxrHWpKJG8qxuMfjQ_zKCH2zJQ';
     const TABLE_NAME = 'icd10';
 
     const DEMO_SEED = [
@@ -451,7 +451,7 @@
     const isConfigured =
       SUPABASE_URL.startsWith('https://') &&
       SUPABASE_PUBLISHABLE_KEY &&
-      SUPABASE_PUBLISHABLE_KEY !== '2fNmnpxrHWpKJG8qxuMfjQ_zKCH2zJQ' &&
+      SUPABASE_PUBLISHABLE_KEY !== 'YOUR_SUPABASE_PUBLISHABLE_KEY' &&
       typeof window.supabase !== 'undefined';
 
     const db = isConfigured
