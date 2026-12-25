@@ -296,21 +296,9 @@
           <span>★</span>
           <span>Saved</span>
         </button>
-        <button type="button" data-filter="ST" class="idx-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 font-bold" style="--tab-accent: var(--coral); --tab-bg: var(--coral-bg);">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
-          <span>S / T Trauma</span>
-        </button>
-        <button type="button" data-filter="E" class="idx-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 font-bold" style="--tab-accent: var(--mint); --tab-bg: var(--mint-bg);">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7l5.7 5.7a8 8 0 11-11.4 0L12 2.7z"/></svg>
-          <span>E Endocrine</span>
-        </button>
-        <button type="button" data-filter="I" class="idx-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 font-bold" style="--tab-accent: var(--lavender); --tab-bg: var(--lavender-bg);">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 7-6-14-3 7H2"/></svg>
-          <span>I Circulatory</span>
-        </button>
-        <button type="button" data-filter="C" class="idx-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 font-bold" style="--tab-accent: var(--peach); --tab-bg: var(--peach-bg);">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
-          <span>C Neoplasm</span>
+        <button type="button" data-filter="ICD-10" class="idx-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 font-bold" style="--tab-accent: var(--mint); --tab-bg: var(--mint-bg);">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>ICD-10</span>
         </button>
         <button type="button" data-filter="ICD-9" class="idx-tab inline-flex items-center gap-1.5 px-3.5 py-1.5 font-bold" style="--tab-accent: var(--indigo); --tab-bg: var(--indigo-bg);">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
@@ -715,7 +703,7 @@
       const qNoDot = normalizeNoDot(q);
       return records.filter(item => {
         if (state.filter === 'FAV' && !item.is_favorite) return false;
-        if (state.filter !== 'ALL' && state.filter !== 'FAV' && getCategoryMeta(item).key !== state.filter) return false;
+        if ((state.filter === 'ICD-10' || state.filter === 'ICD-9') && item.type !== state.filter) return false;
         if (state.clinic !== 'ALL' && (item.clinic || '').trim() !== state.clinic) return false;
         if (!q) return true;
         const code = (item.code || '').toLowerCase();
@@ -849,12 +837,10 @@
       // Category / Type filter (server-side)
       if (state.filter === 'FAV') {
         q = q.eq('is_favorite', true);
+      } else if (state.filter === 'ICD-10') {
+        q = q.eq('type', 'ICD-10');
       } else if (state.filter === 'ICD-9') {
         q = q.eq('type', 'ICD-9');
-      } else if (state.filter === 'ST') {
-        q = q.eq('type', 'ICD-10').or('code.ilike.S%,code.ilike.T%');
-      } else if (state.filter === 'E' || state.filter === 'I' || state.filter === 'C') {
-        q = q.eq('type', 'ICD-10').ilike('code', `${state.filter}%`);
       }
 
       // Clinic / Unit filter (server-side)
