@@ -788,6 +788,7 @@
                   ${item.abbreviation ? `<span class="px-2 py-0.5 rounded-full font-bold truncate max-w-[180px]" style="background-color: var(--peach-bg); color: var(--peach);">${escapeHtml(item.abbreviation)}</span>` : ''}
                   ${item.clinic ? `<span class="truncate max-w-[140px]">· ${escapeHtml(item.clinic)}</span>` : ''}
                 </div>
+                ${item.note ? `<p class="mt-2 pl-2.5 border-l-2 text-xs leading-relaxed line-clamp-2 break-words" style="border-color: ${meta.color}; color: var(--text-soft); opacity: 0.92;">${escapeHtml(item.note)}</p>` : ''}
               </div>
 
               <!-- Right Pin (iPad / Desktop) -->
